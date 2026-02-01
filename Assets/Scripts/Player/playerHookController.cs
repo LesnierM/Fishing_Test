@@ -1,4 +1,5 @@
 using Fishing_Test.Fishes;
+using Fishing_Test.Logic;
 using System;
 using UnityEngine;
 
@@ -14,6 +15,8 @@ namespace Fishing_Test.Player
         private Animator _animator;
 
         private fishHookDetectorController _currentCatchingFish;
+
+        private static bool _isCatching;
         #endregion
 
         #region Mono
@@ -28,6 +31,7 @@ namespace Fishing_Test.Player
         private void subscribeToEvents()
         {
             fishHookDetectorController.OnFishBite += OnFishBite;
+            fishCatchController.OnTimeElapsed += OnTimeElapsed;
         }
         private void getReferences()
         {
@@ -36,11 +40,25 @@ namespace Fishing_Test.Player
         #endregion
 
         #region Events
+        private void OnTimeElapsed()
+        {
+            _isCatching = false;
+
+            OnFishGotLoose?.Invoke(_currentCatchingFish);
+            _animator.Play("FishingIdle");
+        }
         private void OnFishBite(fishHookDetectorController obj)
         {
+            _isCatching = true;
             _currentCatchingFish = obj;
+
             _animator.Play("Bite");
         }
         #endregion
+
+        #region Properties
+        public static bool IsCatching { get => _isCatching; }
+        #endregion
     }
+
 }

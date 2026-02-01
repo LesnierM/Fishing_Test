@@ -1,3 +1,4 @@
+using Fishing_Test.Player;
 using System;
 using UnityEngine;
 
@@ -30,7 +31,7 @@ namespace Fishing_Test.Fishes
         #region Private Methods
         private bool canBite()
         {
-            return UnityEngine.Random.Range(float.MinValue, 1f) <= _hookBiteProbability;
+            return UnityEngine.Random.Range(float.MinValue, 1f) <= _hookBiteProbability&&!playerHookController.IsCatching;
         }
         #endregion
 
