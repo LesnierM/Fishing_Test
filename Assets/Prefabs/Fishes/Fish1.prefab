@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15629c037118b194784d3570ec6c1f18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 0.1
+  _speed: 0.05
   _distanceFromDestination: 0.05
 --- !u!1 &5825745205207124322
 GameObject:
